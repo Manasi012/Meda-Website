@@ -847,6 +847,26 @@ blockquote {
 .hero__title em {
   color: var(--gold-2);
 }
+/* rolling word: words stacked in one cell, the active one slides in from below */
+.roll {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.08em 0.14em 0;
+  margin-bottom: -0.14em;
+}
+.roll > span {
+  grid-area: 1 / 1;
+  transform: translateY(115%);
+}
+.roll > span.is-in {
+  transform: none;
+  transition: transform 1s var(--ease);
+}
+.roll > span.is-out {
+  transform: translateY(-115%);
+  transition: transform 1s var(--ease);
+}
 .hero__lead {
   max-width: 44ch;
   margin-top: 28px;

@@ -22,7 +22,7 @@ import { gsap, intro, useGSAP, reducedMotion, ScrollTrigger } from '../lib/motio
 import { Icon } from '../lib/icons.jsx';
 import { useEnquiry } from './Enquiry.jsx';
 import EnquiryForm from './EnquiryForm.jsx';
-import { Accordion, BlogCard, Btn, Eyebrow, Lightbox, ProjectCard, SectionHead, Split } from './ui.jsx';
+import { Accordion, BlogCard, Btn, Eyebrow, Lightbox, ProjectCard, SectionHead, Split, WordRoll } from './ui.jsx';
 import { Quote } from './Icons.jsx';
 import { formatDate } from '../api.js';
 
@@ -71,8 +71,15 @@ export function Hero() {
           <p className="hero__kicker" data-hero-fade>
             {site.name} <span /> Bengaluru
           </p>
-          <Split as="h1" intro className="hero__title">
-            We build your <em>dreams</em>.
+          {/* "dreams" / "homes" roll in and out; the aria-label gives screen readers the full line */}
+          <Split as="h1" intro className="hero__title" aria-label="We build your dreams.">
+            We build your{' '}
+            <em className="w">
+              <span className="wi">
+                <WordRoll words={['dreams', 'homes']} />
+              </span>
+            </em>
+            .
           </Split>
           <p className="hero__lead" data-hero-fade>
             39 years of building homes that last: well planned, well located and delivered as promised.

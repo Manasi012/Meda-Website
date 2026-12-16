@@ -28,6 +28,33 @@ function splitNodes(children) {
   });
 }
 
+/**
+ * Rolls through words: the current word slides up and out, the next one rises in
+ * from below. All words share one grid cell, so the width stays steady.
+ * With reduced motion it just shows the first word.
+ */
+export function WordRoll({ words, every = 2800 }) {
+  const [i, setI] = useState(0);
+  const still = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  useEffect(() => {
+    if (still || words.length < 2) return;
+    const t = setInterval(() => setI((x) => (x + 1) % words.length), every);
+    return () => clearInterval(t);
+  }, [still, words.length, every]);
+
+  const prev = (i - 1 + words.length) % words.length;
+  return (
+    <span className="roll" aria-hidden="true">
+      {words.map((w, k) => (
+        <span key={w} className={k === i ? 'is-in' : k === prev ? 'is-out' : ''}>
+          {w}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /** Heading whose words rise out of a mask when scrolled into view (or on intro when `intro`). */
 export function Split({ as: Tag = 'h2', children, className = '', delay, intro = false, ...rest }) {
   return (
